@@ -10,6 +10,7 @@
 - The two elements share a layout algorithm by duplication, on purpose. A change to one almost always belongs in the other; the tests run every case against both.
 - Tests need a real browser, because the elements measure their children. `test/chrome.ts` finds one: `CHROME_PATH`, then the usual install locations, then `bbb engine path`. Assert on measured positions, not on inline styles.
 - Size is a feature. `pnpm run build` prints each entry point's raw, gzip and Brotli size; if a change makes them bigger, say so and update the README.
+- There is no `prepare` script, on purpose: pnpm refuses to install a git-hosted package that has one unless the consumer allowlists it. Git hooks are installed by hand with `pnpm run hooks`.
 - Run `pnpm run check` before calling work done.
 
 ## Temporary workarounds

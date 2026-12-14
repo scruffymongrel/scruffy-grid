@@ -6,10 +6,6 @@ on:
 
 permissions: {}
 
-env:
-  # The `prepare` script (`vp config`) installs git hooks; not on runners.
-  VP_GIT_HOOKS: "0"
-
 jobs:
   check:
     runs-on: ubuntu-latest

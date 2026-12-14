@@ -31,7 +31,7 @@
     }
   },
   "scripts": {
-    "prepare": "vp config --no-agent",
+    "hooks": "vp config --no-agent",
     "dev": "vp dev",
     "build": "vp pack && node scripts/sizes.ts",
     "test": "vp test",

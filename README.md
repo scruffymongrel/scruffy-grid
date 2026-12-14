@@ -159,6 +159,7 @@ do. Both are removed when the element leaves the page.
 
 ```sh
 pnpm install
+pnpm run hooks   # once: install the git hooks
 pnpm run dev     # the demo page, index.html
 pnpm run build   # dist/, and a size report
 pnpm run check   # format, lint, types, build and tests
