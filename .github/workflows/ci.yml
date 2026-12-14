@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+env:
+  # The `prepare` script (`vp config`) installs git hooks; not on runners.
+  VP_GIT_HOOKS: "0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the pnpm named in package.json "packageManager" and caches the
+      # pnpm store. pnpm then downloads the Node pinned by devEngines.runtime.
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      # Format, lint, types, build and the browser tests. The tests drive the
+      # runner's own Chrome (test/chrome.ts finds /usr/bin/google-chrome).
+      - run: pnpm run check

@@ -1,0 +1,61 @@
+{
+  "name": "scruffy-grid",
+  "version": "0.1.0",
+  "description": "Masonry layout that works the same in every browser. One custom element, no dependencies, under a kilobyte.",
+  "keywords": [
+    "custom-element",
+    "layout",
+    "masonry",
+    "progressive-enhancement",
+    "web-component"
+  ],
+  "license": "MIT",
+  "author": "Andy Dennis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scruffymongrel/scruffy-grid.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": true,
+  "exports": {
+    "./scruffy-grid": {
+      "types": "./dist/scruffy-grid.d.ts",
+      "default": "./dist/scruffy-grid.js"
+    },
+    "./scruffy-grid-portable": {
+      "types": "./dist/scruffy-grid-portable.d.ts",
+      "default": "./dist/scruffy-grid-portable.js"
+    }
+  },
+  "scripts": {
+    "prepare": "vp config --no-agent",
+    "dev": "vp dev",
+    "build": "vp pack && node scripts/sizes.ts",
+    "test": "vp test",
+    "check": "vp check && pnpm run build && vp test"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "puppeteer-core": "catalog:",
+    "tsrs": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.16.1",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.16.1"
+}

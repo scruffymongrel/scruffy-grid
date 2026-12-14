@@ -1,0 +1,16 @@
+# One place for versions that must move together. The Vite+ toolchain is pinned
+# exactly; bump these as a set.
+catalog:
+  vite-plus: 1.7.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
+  vitest: 5.1.0
+  "@types/node": ^26.6.6
+  # Exactly the tsrs that vite-plus pins, so editors and `vp check` share one binary.
+  tsrs: 7.1.0-beta.tsrs2
+  # Drives the tests in a real Chrome. Core only: it downloads no browser.
+  puppeteer-core: ^24.0.0
+
+# Make every package that asks for vite or vitest get Vite+'s copies.
+overrides:
+  vite@*: "catalog:"
+  vitest@*: "catalog:"

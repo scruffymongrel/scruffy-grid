@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scruffy-grid examples</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f5f5f5;
+        padding: 2rem;
+        color: #333;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        margin: 2rem 0 1rem;
+        color: #666;
+      }
+      p.desc {
+        margin-bottom: 1rem;
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      /* ----- Light DOM: flex-wrap fallback + transitions ----- */
+
+      scruffy-grid {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      scruffy-grid[ready] > * {
+        transition: opacity 0.3s ease;
+      }
+
+      /* ----- Example 1: Image cards ----- */
+
+      #image-grid {
+        gap: 16px;
+      }
+
+      #image-grid > .card {
+        width: 200px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      #image-grid > .card img {
+        display: block;
+        width: 100%;
+      }
+
+      #image-grid > .card .caption {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      /* ----- Example 2: Portable (shadow DOM) ----- */
+
+      scruffy-grid-portable {
+        gap: 20px;
+      }
+
+      scruffy-grid-portable > .tile {
+        width: 180px;
+        border-radius: 12px;
+        padding: 1.25rem;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* ----- Example 3: RTL ----- */
+
+      .rtl-container {
+        direction: rtl;
+      }
+
+      .rtl-container scruffy-grid {
+        gap: 16px;
+      }
+
+      .rtl-container scruffy-grid > .card {
+        width: 180px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        text-align: right;
+      }
+
+      /* ----- Example 4 & 5: Dynamic appends ----- */
+
+      #single-grid,
+      #batch-grid {
+        gap: 16px;
+      }
+
+      #single-grid > .card,
+      #batch-grid > .card {
+        width: 200px;
+        border-radius: 8px;
+        padding: 1rem;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+      #single-grid > .card:hover,
+      #batch-grid > .card:hover {
+        opacity: 0.7;
+      }
+
+      /* ----- Before: natural flow ----- */
+
+      .natural-flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .natural-flow > .card {
+        width: 200px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .natural-flow > .card img {
+        display: block;
+        width: 100%;
+      }
+
+      .natural-flow > .card .caption {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      button {
+        margin: 0 0.5rem 1rem 0;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        background: #333;
+        color: #fff;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      button:hover {
+        background: #555;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 3rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>scruffy-grid</h1>
+    <p class="desc">Lightweight masonry layout custom element.</p>
+
+    <!-- ===== Example 0: Without scruffy-grid ===== -->
+
+    <h2>0. Without scruffy-grid</h2>
+    <p class="desc">Plain flexbox wrap — notice the wasted vertical space between rows.</p>
+
+    <div class="natural-flow">
+      <div class="card">
+        <img style="aspect-ratio: 3/4; background: #e07a5f" alt="" />
+        <div class="caption">Terracotta</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 1/1; background: #3d405b" alt="" />
+        <div class="caption">Charcoal</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 4/5; background: #81b29a" alt="" />
+        <div class="caption">Sage</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 2/3; background: #f2cc8f" alt="" />
+        <div class="caption">Sand</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 5/4; background: #e07a5f" alt="" />
+        <div class="caption">Terracotta wide</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 3/5; background: #3d405b" alt="" />
+        <div class="caption">Charcoal tall</div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ===== Example 1: Image cards (light DOM) ===== -->
+
+    <h2>1. Image cards</h2>
+    <p class="desc">
+      Same cards with scruffy-grid — items pack tightly. Resize the window to see instant relayout.
+    </p>
+
+    <scruffy-grid id="image-grid">
+      <div class="card">
+        <img style="aspect-ratio: 3/4; background: #e07a5f" alt="" />
+        <div class="caption">Terracotta</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 1/1; background: #3d405b" alt="" />
+        <div class="caption">Charcoal</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 4/5; background: #81b29a" alt="" />
+        <div class="caption">Sage</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 2/3; background: #f2cc8f" alt="" />
+        <div class="caption">Sand</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 5/4; background: #e07a5f" alt="" />
+        <div class="caption">Terracotta wide</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 3/5; background: #3d405b" alt="" />
+        <div class="caption">Charcoal tall</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 1/1; background: #81b29a" alt="" />
+        <div class="caption">Sage square</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 4/3; background: #f2cc8f" alt="" />
+        <div class="caption">Sand wide</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 2/3; background: #264653" alt="" />
+        <div class="caption">Deep teal</div>
+      </div>
+      <div class="card">
+        <img style="aspect-ratio: 3/4; background: #e76f51" alt="" />
+        <div class="caption">Burnt orange</div>
+      </div>
+    </scruffy-grid>
+
+    <hr />
+
+    <!-- ===== Example 2: Portable (shadow DOM) ===== -->
+
+    <h2>2. Portable variant (shadow DOM)</h2>
+    <p class="desc">Self-contained with encapsulated styles. max-columns="3".</p>
+
+    <scruffy-grid-portable max-columns="3">
+      <div class="tile" style="height: 120px; background: #e07a5f">One</div>
+      <div class="tile" style="height: 180px; background: #3d405b">Two</div>
+      <div class="tile" style="height: 100px; background: #81b29a">Three</div>
+      <div class="tile" style="height: 150px; background: #f2cc8f">Four</div>
+      <div class="tile" style="height: 200px; background: #264653">Five</div>
+      <div class="tile" style="height: 130px; background: #2a9d8f">Six</div>
+      <div class="tile" style="height: 160px; background: #e76f51">Seven</div>
+      <div class="tile" style="height: 110px; background: #606c38">Eight</div>
+    </scruffy-grid-portable>
+
+    <hr />
+
+    <!-- ===== Example 3: RTL ===== -->
+
+    <h2>3. RTL support</h2>
+    <p class="desc">Respects computed direction: rtl.</p>
+
+    <div class="rtl-container">
+      <scruffy-grid max-columns="4">
+        <div class="card">ارتفاع ١</div>
+        <div class="card" style="padding: 2rem 1rem">ارتفاع ٢</div>
+        <div class="card">ارتفاع ٣</div>
+        <div class="card" style="padding: 1.5rem 1rem">ارتفاع ٤</div>
+        <div class="card">ارتفاع ٥</div>
+        <div class="card" style="padding: 2.5rem 1rem">ارتفاع ٦</div>
+      </scruffy-grid>
+    </div>
+
+    <hr />
+
+    <!-- ===== Example 4: Single append with fade-in ===== -->
+
+    <h2>4. Single append + remove</h2>
+    <p class="desc">
+      New items fade in. Click any item to remove it. Grid re-layouts automatically.
+    </p>
+
+    <button id="add-one-btn">Add one item</button>
+
+    <scruffy-grid id="single-grid">
+      <div class="card" style="height: 100px">Item 1</div>
+      <div class="card" style="height: 140px">Item 2</div>
+      <div class="card" style="height: 110px">Item 3</div>
+    </scruffy-grid>
+
+    <hr />
+
+    <!-- ===== Example 5: Batch append ===== -->
+
+    <h2>5. Batch append + remove</h2>
+    <p class="desc">Multiple items appended at once. Click any item to remove it.</p>
+
+    <button id="add-batch-btn">Add 5 items</button>
+
+    <scruffy-grid id="batch-grid">
+      <div class="card" style="height: 100px">Item 1</div>
+      <div class="card" style="height: 130px">Item 2</div>
+      <div class="card" style="height: 90px">Item 3</div>
+    </scruffy-grid>
+
+    <script type="module">
+      import "./src/scruffy-grid.ts";
+      import "./src/scruffy-grid-portable.ts";
+
+      const colors = [
+        "#e07a5f",
+        "#3d405b",
+        "#81b29a",
+        "#f2cc8f",
+        "#264653",
+        "#2a9d8f",
+        "#e76f51",
+        "#606c38",
+      ];
+
+      function createCard() {
+        const card = document.createElement("div");
+        card.className = "card";
+        const h = 80 + Math.floor(Math.random() * 120);
+        card.style.height = h + "px";
+        card.style.background = colors[Math.floor(Math.random() * colors.length)];
+        card.style.color = "#fff";
+        return card;
+      }
+
+      function renumber(grid) {
+        grid.querySelectorAll(".card").forEach((card, i) => {
+          card.textContent = `Item ${i + 1}`;
+        });
+      }
+
+      // Click to remove (delegated on both grids)
+      for (const id of ["single-grid", "batch-grid"]) {
+        const grid = document.getElementById(id);
+        renumber(grid);
+        grid.addEventListener("click", (e) => {
+          const card = e.target.closest(".card");
+          if (card) {
+            card.remove();
+            renumber(grid);
+          }
+        });
+      }
+
+      // Single append
+      document.getElementById("add-one-btn").addEventListener("click", () => {
+        const grid = document.getElementById("single-grid");
+        grid.appendChild(createCard());
+        renumber(grid);
+      });
+
+      // Batch append
+      document.getElementById("add-batch-btn").addEventListener("click", () => {
+        const grid = document.getElementById("batch-grid");
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < 5; i++) {
+          fragment.appendChild(createCard());
+        }
+        grid.appendChild(fragment);
+        renumber(grid);
+      });
+    </script>
+  </body>
+</html>
